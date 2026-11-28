@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+.mission-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #020812;
+}
+
+/* Original complete mission artwork */
+.mission-screen-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Transparent controls */
+.mission-back-hotspot,
+.mission-level-hotspot,
+.mission-deploy-hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* No visible hover boxes */
+.mission-back-hotspot:hover,
+.mission-back-hotspot:active,
+.mission-back-hotspot:focus,
+.mission-level-hotspot:hover,
+.mission-level-hotspot:active,
+.mission-level-hotspot:focus,
+.mission-deploy-hotspot:hover,
+.mission-deploy-hotspot:active,
+.mission-deploy-hotspot:focus {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mission-back-hotspot:focus-visible,
+.mission-level-hotspot:focus-visible,
+.mission-deploy-hotspot:focus-visible {
+  outline: 2px solid transparent;
+}
+
+/* Back to menu */
+.mission-back-hotspot {
+  left: 1.5%;
+  top: 1.5%;
+  width: 17%;
+  height: 8%;
+}
+
+/* Five mission selection hotspots */
+.mission-level-hotspot {
+  top: 21.5%;
+  height: 31.5%;
+}
+
+.mission-level-hotspot:disabled {
+  cursor: default;
+}
+
+/* Mission 1 */
+.mission-level-1 {
+  left: 5.5%;
+  width: 18.5%;
+}
+
+/* Mission 2 */
+.mission-level-2 {
+  left: 24.5%;
+  width: 17%;
+}
+
+/* Mission 3 */
+.mission-level-3 {
+  left: 42%;
+  width: 17%;
+}
+
+/* Mission 4 */
+.mission-level-4 {
+  left: 59.5%;
+  width: 17%;
+}
+
+/* Mission 5 */
+.mission-level-5 {
+  left: 77%;
+  width: 18%;
+}
+
+/* Deploy button - first mission image */
+.mission-screen-level-1 .mission-deploy-hotspot {
+  left: 76.5%;
+  top: 77%;
+  width: 22%;
+  height: 15%;
+}
+
+/* Deploy button - mission images 2 to 5 */
+.mission-screen-level-2 .mission-deploy-hotspot,
+.mission-screen-level-3 .mission-deploy-hotspot,
+.mission-screen-level-4 .mission-deploy-hotspot,
+.mission-screen-level-5 .mission-deploy-hotspot {
+  left: 78%;
+  top: 70%;
+  width: 21%;
+  height: 18%;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .mission-screen-art {
+    object-fit: fill;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-back-hotspot,
+  .mission-level-hotspot,
+  .mission-deploy-hotspot {
+    transition: none;
+  }
+}
